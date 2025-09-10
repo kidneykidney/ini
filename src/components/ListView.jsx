@@ -52,8 +52,10 @@ import {
 import { AnimatedButton, AnimatedCard } from './AnimatedComponents';
 import StudentForm from './StudentForm';
 import NotificationService from '../services/notificationService';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE_URL = 'http://localhost:8000';
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000';
 
 // List View Component
 const ListView = ({ type = 'products' }) => {

@@ -67,8 +67,10 @@ import OCRInvoiceUploadDialog from './OCRInvoiceUploadDialog';
 import BulkInvoiceUploadDialog from './BulkInvoiceUploadDialog';
 import ErrorBoundary from './ErrorBoundary';
 import NotificationService from '../services/notificationService';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE_URL = 'http://localhost:8000';
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000';
 
 const InvoiceManagement = () => {
   const [invoices, setInvoices] = useState([]);

@@ -1,10 +1,13 @@
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+import { API_BASE_URL } from '../config/api';
+
+// Use the imported API_BASE_URL instead of hardcoded value
+// const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 
 export const dashboardAPI = {
   // Get dashboard statistics from backend endpoint
   async getStats() {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/dashboard/stats`);
+            const response = await fetch(`${API_BASE_URL}/api/dashboard/stats`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }

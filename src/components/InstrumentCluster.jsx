@@ -17,6 +17,7 @@ import {
   BarChart as BarChartIcon
 } from '@mui/icons-material';
 import { motion } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
 
 function InstrumentCluster() {
   const [liveUpdates, setLiveUpdates] = useState(true);
@@ -40,11 +41,11 @@ function InstrumentCluster() {
 
       // Fetch real data from each module's API (no authentication needed for basic endpoints)
       const [productsRes, studentsRes, ordersRes, invoicesRes, usersRes] = await Promise.allSettled([
-        fetch('http://localhost:8000/api/products'),
-        fetch('http://localhost:8000/api/students'),
-        fetch('http://localhost:8000/api/orders'),
-        fetch('http://localhost:8000/api/invoices').catch(() => ({ status: 'rejected', reason: 'Invoice API not available' })),
-        fetch('http://localhost:8000/api/users').catch(() => ({ status: 'rejected', reason: 'Users API may require auth' }))
+        fetch(`${API_BASE_URL}/api/products`),
+        fetch(`${API_BASE_URL}/api/students`),
+        fetch(`${API_BASE_URL}/api/orders`),
+        fetch(`${API_BASE_URL}/api/invoices`).catch(() => ({ status: 'rejected', reason: 'Invoice API not available' })),
+        fetch(`${API_BASE_URL}/api/users`).catch(() => ({ status: 'rejected', reason: 'Users API may require auth' }))
       ]);
 
       const newMetrics = {
@@ -402,13 +403,13 @@ function InstrumentCluster() {
               case 'students':
               case 'orders':
               case 'categories':
-                endpoint = `http://localhost:8000/api/${module}`;
+                endpoint = `${API_BASE_URL}/api/${module}`;
                 break;
               case 'invoices':
-                endpoint = `http://localhost:8000/api/invoices`;
+                endpoint = `${API_BASE_URL}/api/invoices`;
                 break;
               case 'users':
-                endpoint = `http://localhost:8000/api/users`;
+                endpoint = `${API_BASE_URL}/api/users`;
                 break;
               default:
                 continue;
@@ -458,13 +459,13 @@ function InstrumentCluster() {
           case 'students':
           case 'orders':
           case 'categories':
-            endpoint = `http://localhost:8000/api/${type}`;
+            endpoint = `${API_BASE_URL}/api/${type}`;
             break;
           case 'invoices':
-            endpoint = `http://localhost:8000/api/invoices`;
+            endpoint = `${API_BASE_URL}/api/invoices`;
             break;
           case 'users':
-            endpoint = `http://localhost:8000/api/users`;
+            endpoint = `${API_BASE_URL}/api/users`;
             break;
           default:
             throw new Error(`Unknown module type: ${type}`);

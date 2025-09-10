@@ -15,11 +15,11 @@ logger = logging.getLogger(__name__)
 class DatabaseManager:
     def __init__(self):
         self.connection_params = {
-            'host': 'localhost',
-            'database': 'inventory_management',
-            'user': 'postgres',
-            'password': 'gugan@2022',
-            'port': 5432
+            'host': os.getenv('POSTGRES_HOST', 'postgres'),
+            'database': os.getenv('POSTGRES_DB', 'inventory_management'),
+            'user': os.getenv('POSTGRES_USER', 'postgres'),
+            'password': os.getenv('POSTGRES_PASSWORD', 'gugan@2022'),
+            'port': int(os.getenv('POSTGRES_PORT', '5432'))
         }
         self.connection = None
     
@@ -280,7 +280,14 @@ def get_db():
     return db_manager
 
 # SQLAlchemy setup for authentication and ORM
-DATABASE_URL = "postgresql://postgres:gugan@2022@localhost:5432/inventory_management"
+# Use environment variables for database connection
+POSTGRES_HOST = os.getenv('POSTGRES_HOST', 'postgres')
+POSTGRES_DB = os.getenv('POSTGRES_DB', 'inventory_management')
+POSTGRES_USER = os.getenv('POSTGRES_USER', 'postgres')
+POSTGRES_PASSWORD = os.getenv('POSTGRES_PASSWORD', 'gugan@2022')
+POSTGRES_PORT = os.getenv('POSTGRES_PORT', '5432')
+
+DATABASE_URL = f"postgresql://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_HOST}:{POSTGRES_PORT}/{POSTGRES_DB}"
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

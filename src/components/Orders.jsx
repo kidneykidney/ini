@@ -63,7 +63,11 @@ import {
   Download as DownloadIcon
 } from '@mui/icons-material';
 
-const API_BASE = 'http://localhost:8000';
+import { motion, AnimatePresence } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
+
+// Use imported API_BASE_URL from config
+// const API_BASE = 'http://localhost:8000';
 
 const Orders = () => {
   // State management
@@ -108,7 +112,7 @@ const Orders = () => {
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      let url = `${API_BASE}/api/orders`;
+      let url = `${API_BASE_URL}/api/orders`;
       const params = [];
       
       if (statusFilter !== 'all') params.push(`status=${statusFilter}`);
@@ -127,7 +131,7 @@ const Orders = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/products?status=active`);
+      const response = await fetch(`${API_BASE_URL}/api/products?status=active`);
       const data = await response.json();
       setProducts(data);
     } catch (error) {
@@ -137,7 +141,7 @@ const Orders = () => {
 
   const fetchStudents = async () => {
     try {
-      const response = await fetch(`${API_BASE}/students`);
+      const response = await fetch(`${API_BASE_URL}/api/students`);
       const data = await response.json();
       setStudents(data);
     } catch (error) {
@@ -159,7 +163,7 @@ const Orders = () => {
         expected_return_date: orderForm.expected_return_date || null
       };
 
-      const response = await fetch(`${API_BASE}/api/orders`, {
+      const response = await fetch(`${API_BASE_URL}/api/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(orderData)
@@ -181,7 +185,7 @@ const Orders = () => {
 
   const approveOrder = async (orderId) => {
     try {
-      const response = await fetch(`${API_BASE}/api/orders/${orderId}/approve`, {
+      const response = await fetch(`${API_BASE_URL}/api/orders/${orderId}/approve`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ approved_by: 'Admin' })
@@ -204,7 +208,7 @@ const Orders = () => {
     }
     
     try {
-      const response = await fetch(`${API_BASE}/api/orders/${orderId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/orders/${orderId}`, {
         method: 'DELETE'
       });
       
@@ -222,7 +226,7 @@ const Orders = () => {
   const returnItem = async () => {
     try {
       const response = await fetch(
-        `${API_BASE}/api/orders/${selectedOrder.id}/items/${returnForm.item_id}/return`,
+        `${API_BASE_URL}/api/orders/${selectedOrder.id}/items/${returnForm.item_id}/return`,
         {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },

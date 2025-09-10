@@ -45,7 +45,11 @@ import {
 } from '@mui/icons-material';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const API_BASE_URL = 'http://localhost:8000';
+import { styled } from '@mui/material/styles';
+import { API_BASE_URL } from '../config/api';
+
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000';
 const steps = ['Upload Files', 'Review Extracted Data', 'Processing', 'Results'];
 
 const BulkInvoiceUploadDialog = ({ open, onClose, onSuccess }) => {

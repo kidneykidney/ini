@@ -21,8 +21,10 @@ import {
   MonetizationOn, People, Category, ShoppingCart, Receipt, LocalShipping
 } from '@mui/icons-material';
 import { motion, AnimatePresence } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE_URL = 'http://localhost:8000/api';
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000/api';
 
 // Modern matte green color palette
 const MATTE_COLORS = {
@@ -92,7 +94,7 @@ function PremiumAnalyticsDashboard() {
 
   const fetchPremiumMetrics = useCallback(async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/metrics/premium`);
+      const response = await fetch(`${API_BASE_URL}/api/analytics/metrics/premium`);
       if (response.ok) {
         const data = await response.json();
         setPremiumMetrics(data);
@@ -105,7 +107,7 @@ function PremiumAnalyticsDashboard() {
   const fetchAdvancedAnalytics = useCallback(async () => {
     try {
       const days = getDaysFromRange(dateRange);
-      const response = await fetch(`${API_BASE_URL}/analytics/charts/advanced?days=${days}`);
+      const response = await fetch(`${API_BASE_URL}/api/analytics/charts/advanced?days=${days}`);
       if (response.ok) {
         const data = await response.json();
         setAdvancedAnalytics(data);

@@ -54,11 +54,13 @@ app.add_middleware(
         "http://localhost:3002", 
         "http://localhost:3003", 
         "http://localhost:3004",
+        "http://localhost:5173",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:3001", 
         "http://127.0.0.1:3002", 
         "http://127.0.0.1:3003", 
-        "http://127.0.0.1:3004"
+        "http://127.0.0.1:3004",
+        "http://127.0.0.1:5173"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -1263,7 +1265,7 @@ async def create_invoice_for_approved_order(order_id: str, db: DatabaseManager, 
         # Make internal API call to create invoice
         try:
             # Use requests to call the invoice creation endpoint
-            api_url = "http://localhost:8000/api/invoices/create-with-student"
+            api_url = "http://backend:8001/api/invoices/create-with-student"
             response = requests.post(api_url, json=invoice_data, timeout=10)
             
             if response.status_code == 200:

@@ -69,12 +69,12 @@ import UserManagement from './components/UserManagement';
 import { darkMatteTheme, animationVariants } from './theme/darkTheme';
 import LoadingAnimation from './components/LoadingAnimation';
 import { AnimatedBadge, GlowEffect } from './components/AnimatedComponents';
+import { API_BASE_URL } from './config/api';
 
 // Import enhanced scrollbar styles
 import './styles/scrollbar.css';
 
 const drawerWidth = 280;
-const API_BASE_URL = 'http://localhost:8000';
 
 function App() {
   // Authentication state

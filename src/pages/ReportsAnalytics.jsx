@@ -17,8 +17,10 @@ import {
   CloudDownload, Schedule, Notifications, Speed, DataUsage
 } from '@mui/icons-material';
 import { motion, AnimatePresence } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE_URL = 'http://localhost:8000/api';
+// Use imported API_BASE_URL from config with /api suffix
+const API_URL = `${API_BASE_URL}/api`;
 
 // Color schemes for charts
 const COLORS = ['#1976d2', '#dc004e', '#ff9800', '#4caf50', '#9c27b0', '#00bcd4', '#795548', '#607d8b'];
@@ -53,7 +55,7 @@ function ReportsAnalytics() {
 
   const fetchRealTimeMetrics = useCallback(async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/metrics/realtime`);
+      const response = await fetch(`${API_URL}/analytics/metrics/realtime`);
       if (response.ok) {
         const data = await response.json();
         setRealTimeMetrics(data);
@@ -70,7 +72,7 @@ function ReportsAnalytics() {
       const endDate = new Date().toISOString().split('T')[0];
       
       const response = await fetch(
-        `${API_BASE_URL}/analytics/modules/${module}?start_date=${startDate}&end_date=${endDate}`
+        `${API_URL}/analytics/modules/${module}?start_date=${startDate}&end_date=${endDate}`
       );
       
       if (response.ok) {
@@ -85,7 +87,7 @@ function ReportsAnalytics() {
   const fetchOverviewCharts = useCallback(async () => {
     try {
       const days = getDaysFromRange(dateRange);
-      const response = await fetch(`${API_BASE_URL}/analytics/charts/overview?days=${days}`);
+      const response = await fetch(`${API_URL}/analytics/charts/overview?days=${days}`);
       
       if (response.ok) {
         const data = await response.json();
@@ -130,7 +132,7 @@ function ReportsAnalytics() {
         include_analytics: true
       };
 
-      const response = await fetch(`${API_BASE_URL}/analytics/export`, {
+      const response = await fetch(`${API_URL}/analytics/export`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -475,7 +477,7 @@ function ReportsAnalytics() {
     
     try {
       console.log('Testing simple export...');
-      const response = await fetch(`${API_BASE_URL}/products`);
+      const response = await fetch(`${API_URL}/products`);
       console.log('Response:', response.status, response.statusText);
       
       if (!response.ok) {

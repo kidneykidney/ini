@@ -33,7 +33,11 @@ import {
   CameraEnhance as CaptureIcon
 } from '@mui/icons-material';
 
-const API_BASE_URL = 'http://localhost:8000';
+import { motion } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
+
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000';
 
 const CameraUploadDialog = ({ 
   open, 

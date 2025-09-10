@@ -58,8 +58,10 @@ import {
   GlowEffect 
 } from './AnimatedComponents';
 import { darkMatteTheme } from '../theme/darkTheme';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE = 'http://localhost:8000';
+// Use imported API_BASE_URL from config
+// const API_BASE = 'http://localhost:8000';
 
 const EnhancedProducts = () => {
   // State management
@@ -142,7 +144,7 @@ const EnhancedProducts = () => {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      let url = `${API_BASE}/api/products?status=${statusFilter}`;
+      let url = `${API_BASE_URL}/api/products?status=${statusFilter}`;
       if (selectedCategory) url += `&category_id=${selectedCategory}`;
       if (searchTerm) url += `&search=${searchTerm}`;
       
@@ -158,7 +160,7 @@ const EnhancedProducts = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/categories`);
+      const response = await fetch(`${API_BASE_URL}/api/categories`);
       const data = await response.json();
       setCategories(data);
     } catch (error) {
@@ -168,7 +170,7 @@ const EnhancedProducts = () => {
 
   const fetchStudents = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/students`);
+      const response = await fetch(`${API_BASE_URL}/api/students`);
       const data = await response.json();
       setStudents(data);
     } catch (error) {
@@ -184,7 +186,7 @@ const EnhancedProducts = () => {
         category_id: productForm.category_id || null
       };
       
-      const response = await fetch(`${API_BASE}/api/products`, {
+      const response = await fetch(`${API_BASE_URL}/api/products`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(productData)
@@ -206,7 +208,7 @@ const EnhancedProducts = () => {
 
   const updateProduct = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/products/${editingProduct.id}`, {
+      const response = await fetch(`${API_BASE_URL}/api/products/${editingProduct.id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(productForm)
@@ -227,7 +229,7 @@ const EnhancedProducts = () => {
 
   const deleteProduct = async (productId) => {
     try {
-      const response = await fetch(`${API_BASE}/api/products/${productId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/products/${productId}`, {
         method: 'DELETE'
       });
       
@@ -244,7 +246,7 @@ const EnhancedProducts = () => {
 
   const createCategory = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/categories`, {
+      const response = await fetch(`${API_BASE_URL}/api/categories`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(categoryForm)
@@ -279,7 +281,7 @@ const EnhancedProducts = () => {
         expected_return_date: expectedReturnDate || null
       };
 
-      const response = await fetch(`${API_BASE}/api/orders`, {
+      const response = await fetch(`${API_BASE_URL}/api/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(orderData)

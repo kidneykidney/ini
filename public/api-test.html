@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Connection Test</h1>
+    <button onclick="testAPI()">Test API Connection</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            try {
+                const response = await fetch('http://localhost:8001/health');
+                const data = await response.json();
+                result.innerHTML = '<p style="color: green;">API Connected! Status: ' + data.status + '</p>';
+                
+                // Test products API
+                const productsResponse = await fetch('http://localhost:8001/api/products');
+                const products = await productsResponse.json();
+                result.innerHTML += '<p>Products found: ' + products.length + '</p>';
+            } catch (error) {
+                result.innerHTML = '<p style="color: red;">API Connection Failed: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -38,7 +38,11 @@ import {
   Scanner as ScanIcon
 } from '@mui/icons-material';
 
-const API_BASE_URL = 'http://localhost:8000';
+import { motion } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
+
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000';
 
 const OCRInvoiceUploadDialog = ({ open, onClose, onSuccess }) => {
   const [currentStep, setCurrentStep] = useState(0);
@@ -118,11 +122,15 @@ const OCRInvoiceUploadDialog = ({ open, onClose, onSuccess }) => {
 
       const result = await response.json();
       
-      // Debug logging
-      console.log('OCR Response:', response.status, response.ok);
-      console.log('OCR Result:', result);
-      console.log('OCR Text:', result.ocr_text);
+      // Enhanced debug logging
+      console.log('=== OCR DEBUGGING ===');
+      console.log('OCR Response Status:', response.status, response.ok);
+      console.log('OCR Result Structure:', result);
+      console.log('OCR Text Length:', result.ocr_text?.length || 0);
+      console.log('OCR Text Preview:', result.ocr_text?.substring(0, 200) || 'No text');
       console.log('Extracted Data:', result.extracted_data);
+      console.log('Extracted Data Keys:', result.extracted_data ? Object.keys(result.extracted_data) : 'None');
+      console.log('========================');
 
       if (!response.ok) {
         throw new Error(result.detail || 'OCR processing failed');
@@ -131,9 +139,24 @@ const OCRInvoiceUploadDialog = ({ open, onClose, onSuccess }) => {
       setOcrResults(result);
       
       // Parse and populate extracted data
-      if (result.extracted_data) {
+      if (result.extracted_data && typeof result.extracted_data === 'object') {
+        console.log('✅ Using extracted_data from OCR');
         setExtractedData(result.extracted_data);
         populateManualData(result.extracted_data);
+      } else {
+        console.log('⚠️ No valid extracted_data, creating fallback data');
+        // Create fallback data structure if extraction failed
+        const fallbackData = {
+          student_name: '',
+          student_id: '',
+          student_email: '',
+          department: '',
+          due_date: '',
+          notes: result.ocr_text ? `OCR Text: ${result.ocr_text.substring(0, 200)}...` : '',
+          items: []
+        };
+        setExtractedData(fallbackData);
+        populateManualData(fallbackData);
       }
 
       setCurrentStep(2); // Move to review step
@@ -145,7 +168,15 @@ const OCRInvoiceUploadDialog = ({ open, onClose, onSuccess }) => {
   };
 
   const populateManualData = (data) => {
-    console.log('🔄 Populating manual data from OCR:', data);
+    console.log('=== POPULATE MANUAL DATA ===');
+    console.log('🔄 Input data:', data);
+    console.log('🔄 Data type:', typeof data);
+    console.log('🔄 Data keys:', data ? Object.keys(data) : 'No data');
+    
+    if (!data || typeof data !== 'object') {
+      console.log('❌ Invalid data structure, skipping population');
+      return;
+    }
     
     const newData = {
       student_name: data.student_name || '',
@@ -159,14 +190,19 @@ const OCRInvoiceUploadDialog = ({ open, onClose, onSuccess }) => {
     };
     
     console.log('✅ Setting manual data to:', newData);
-    setManualData(prev => ({ ...prev, ...newData }));
+    setManualData(prev => {
+      const updated = { ...prev, ...newData };
+      console.log('📋 Final manualData state:', updated);
+      return updated;
+    });
     
     // Also log the individual fields for debugging
     console.log('📋 OCR Extracted Fields:');
-    console.log(`   Name: "${data.student_name}"`);
-    console.log(`   ID: "${data.student_id}"`);
-    console.log(`   Email: "${data.student_email}"`);
-    console.log(`   Department: "${data.department}"`);
+    console.log(`   Name: "${data.student_name || 'EMPTY'}"`);
+    console.log(`   ID: "${data.student_id || 'EMPTY'}"`);
+    console.log(`   Email: "${data.student_email || 'EMPTY'}"`);
+    console.log(`   Department: "${data.department || 'EMPTY'}"`);
+    console.log('===============================');
   };
 
   const handleManualDataChange = (field, value) => {

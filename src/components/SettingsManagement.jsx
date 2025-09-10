@@ -59,8 +59,10 @@ import {
   Edit as EditIcon,
 } from '@mui/icons-material';
 import { motion, AnimatePresence } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE_URL = 'http://localhost:8000';
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000';
 
 const SettingsManagement = () => {
   // State management

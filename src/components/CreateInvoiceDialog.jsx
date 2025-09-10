@@ -37,8 +37,10 @@ import {
   Inventory as InventoryIcon,
   Receipt as ReceiptIcon
 } from '@mui/icons-material';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE_URL = 'http://localhost:8000';
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000';
 
 const CreateInvoiceDialog = ({ open, onClose, onSuccess }) => {
   const [currentStep, setCurrentStep] = useState(0);

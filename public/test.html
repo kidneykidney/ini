@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .test-button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 10px; }
+        .result { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>Inventory Management System - API Test</h1>
+    
+    <button class="test-button" onclick="testHealth()">Test Health</button>
+    <button class="test-button" onclick="testProducts()">Test Products</button>
+    <button class="test-button" onclick="testCategories()">Test Categories</button>
+    <button class="test-button" onclick="testLogin()">Test Login</button>
+    
+    <div id="results"></div>
+    
+    <script>
+        const API_BASE = 'http://localhost:8001';
+        const resultsDiv = document.getElementById('results');
+        
+        function addResult(message, isSuccess = true) {
+            const div = document.createElement('div');
+            div.className = `result ${isSuccess ? 'success' : 'error'}`;
+            div.innerHTML = message;
+            resultsDiv.appendChild(div);
+        }
+        
+        async function testHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                addResult(`✅ Health Check: ${data.status} - ${data.timestamp}`);
+            } catch (error) {
+                addResult(`❌ Health Check Failed: ${error.message}`, false);
+            }
+        }
+        
+        async function testProducts() {
+            try {
+                const response = await fetch(`${API_BASE}/api/products`);
+                const data = await response.json();
+                addResult(`✅ Products API: Found ${data.length} products`);
+            } catch (error) {
+                addResult(`❌ Products API Failed: ${error.message}`, false);
+            }
+        }
+        
+        async function testCategories() {
+            try {
+                const response = await fetch(`${API_BASE}/api/categories`);
+                const data = await response.json();
+                addResult(`✅ Categories API: Found ${data.length} categories`);
+            } catch (error) {
+                addResult(`❌ Categories API Failed: ${error.message}`, false);
+            }
+        }
+        
+        async function testLogin() {
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: 'admin', password: 'College@2025' })
+                });
+                const data = await response.json();
+                if (data.access_token) {
+                    addResult(`✅ Login Successful: Token received`);
+                } else {
+                    addResult(`❌ Login Failed: No token received`, false);
+                }
+            } catch (error) {
+                addResult(`❌ Login Failed: ${error.message}`, false);
+            }
+        }
+        
+        // Auto test on load
+        setTimeout(() => {
+            addResult('🚀 Starting API Tests...');
+            testHealth();
+        }, 1000);
+    </script>
+</body>
+</html>

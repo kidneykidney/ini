@@ -37,7 +37,11 @@ import {
 } from '@mui/icons-material';
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
-const API_BASE_URL = 'http://localhost:8000';
+import { motion, AnimatePresence } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
+
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000';
 
 const InvoiceDashboard = () => {
   const [loading, setLoading] = useState(true);

@@ -17,8 +17,10 @@ import {
   CloudDownload, Schedule, Notifications, Speed, DataUsage
 } from '@mui/icons-material';
 import { motion, AnimatePresence } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE_URL = 'http://localhost:8000/api';
+// Use imported API_BASE_URL from config with /api suffix
+const API_URL = `${API_BASE_URL}/api`;
 
 // Color schemes for charts
 const COLORS = ['#1976d2', '#dc004e', '#ff9800', '#4caf50', '#9c27b0', '#00bcd4', '#795548', '#607d8b'];

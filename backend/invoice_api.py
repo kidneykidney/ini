@@ -38,8 +38,25 @@ try:
     # Try importing tesseract
     try:
         import pytesseract
-        # Configure Tesseract path for Windows
-        pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+        # Configure Tesseract path - auto-detect for Docker vs Windows
+        import os
+        import shutil
+        
+        # Check if running in Docker/Linux environment
+        tesseract_path = shutil.which('tesseract')
+        if tesseract_path:
+            print(f"Found Tesseract at: {tesseract_path}")
+            # In Docker/Linux, tesseract should be in PATH
+            # No need to set specific path
+        else:
+            # Fallback for Windows development
+            windows_path = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+            if os.path.exists(windows_path):
+                pytesseract.pytesseract.tesseract_cmd = windows_path
+                print(f"Using Windows Tesseract at: {windows_path}")
+            else:
+                print("Tesseract not found in standard Windows location")
+                
         print("Tesseract imported successfully")
     except ImportError as tess_error:
         print(f"Tesseract not available: {tess_error}")
@@ -1568,7 +1585,16 @@ async def extract_invoice_data_from_image(
             shutil.copyfileobj(file.file, buffer)
         
         # Extract text using OCR
+        api_logger.info(f"Starting OCR extraction for file: {temp_file_path}")
+        api_logger.info(f"OCR_AVAILABLE: {OCR_AVAILABLE}, pytesseract: {pytesseract is not None}")
+        
+        if not OCR_AVAILABLE:
+            api_logger.error("OCR not available - missing libraries")
+            raise HTTPException(status_code=503, detail="OCR functionality not available")
+            
         ocr_text = extract_text_from_image(str(temp_file_path))
+        api_logger.info(f"OCR extraction completed. Text length: {len(ocr_text)}")
+        api_logger.info(f"OCR text preview (first 200 chars): {ocr_text[:200]}")
         
         # Clean up temp file
         temp_file_path.unlink()
@@ -1581,35 +1607,49 @@ async def extract_invoice_data_from_image(
         }
         
         # If data extraction is requested, parse the OCR text
-        if extract_data and ocr_text:
-            try:
-                extracted_data = parse_text_simple(ocr_text)
-                result["extracted_data"] = extracted_data
-                # Use the confidence from the parsing function
-                if "confidence_score" in extracted_data:
-                    result["confidence_score"] = extracted_data["confidence_score"] / 100.0
-                else:
-                    result["confidence_score"] = 0.5  # Default moderate confidence
-                
-                # Debug logging for extracted items
-                api_logger.info(f"OCR extracted {len(extracted_data.get('items', []))} items")
-                for i, item in enumerate(extracted_data.get('items', [])):
-                    api_logger.info(f"Item {i+1}: {item}")
-                    
-                api_logger.info(f"Data extraction successful. Final confidence: {result['confidence_score']*100:.1f}%")
-            except Exception as e:
-                api_logger.warning(f"Data extraction failed: {e}")
-                # Fallback to basic parsing
+        if extract_data:
+            if not ocr_text or len(ocr_text.strip()) < 5:
+                api_logger.warning("OCR text is empty or too short for extraction")
                 result["extracted_data"] = {
                     "student_name": "",
-                    "student_id": "",
+                    "student_id": "", 
                     "student_email": "",
                     "department": "",
                     "due_date": "",
-                    "notes": ocr_text[:200] + "..." if len(ocr_text) > 200 else ocr_text,
+                    "notes": "OCR failed to extract readable text from image",
                     "items": []
                 }
-                result["confidence_score"] = 0.3  # Low confidence for failed parsing
+                result["confidence_score"] = 0.1  # Very low confidence
+            else:
+                try:
+                    api_logger.info(f"Attempting to parse OCR text of length: {len(ocr_text)}")
+                    extracted_data = parse_text_simple(ocr_text)
+                    result["extracted_data"] = extracted_data
+                    # Use the confidence from the parsing function
+                    if "confidence_score" in extracted_data:
+                        result["confidence_score"] = extracted_data["confidence_score"] / 100.0
+                    else:
+                        result["confidence_score"] = 0.5  # Default moderate confidence
+                    
+                    # Debug logging for extracted items
+                    api_logger.info(f"OCR extracted {len(extracted_data.get('items', []))} items")
+                    for i, item in enumerate(extracted_data.get('items', [])):
+                        api_logger.info(f"Item {i+1}: {item}")
+                        
+                    api_logger.info(f"Data extraction successful. Final confidence: {result['confidence_score']*100:.1f}%")
+                except Exception as e:
+                    api_logger.warning(f"Data extraction failed: {e}")
+                    # Fallback to basic parsing
+                    result["extracted_data"] = {
+                        "student_name": "",
+                        "student_id": "",
+                        "student_email": "",
+                        "department": "",
+                        "due_date": "",
+                        "notes": ocr_text[:200] + "..." if len(ocr_text) > 200 else ocr_text,
+                        "items": []
+                    }
+                    result["confidence_score"] = 0.3  # Low confidence for failed parsing
         
         return result
         

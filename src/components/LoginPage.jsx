@@ -14,8 +14,10 @@ import {
   Assessment as AnalyticsIcon, QrCode as QrCodeIcon
 } from '@mui/icons-material';
 import { motion, AnimatePresence } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE_URL = 'http://localhost:8000';
+// Use imported API_BASE_URL from config
+// const API_BASE_URL = 'http://localhost:8000';
 
 // Dark theme colors matching your inventory system
 const LOGIN_COLORS = {
@@ -468,8 +470,15 @@ Please change the password after first login.`);
     setSuccess('');
 
     try {
-      console.log('Attempting login to:', `${API_BASE_URL}/api/auth/login`);
-      const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+      const finalApiUrl = `${API_BASE_URL}/api/auth/login`;
+      console.log('=== LOGIN DEBUG ===');
+      console.log('API_BASE_URL value:', API_BASE_URL);
+      console.log('Final login URL:', finalApiUrl);
+      console.log('Environment VITE_API_BASE_URL:', import.meta.env.VITE_API_BASE_URL);
+      console.log('Environment VITE_API_URL:', import.meta.env.VITE_API_URL);
+      console.log('=== END LOGIN DEBUG ===');
+      
+      const response = await fetch(finalApiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

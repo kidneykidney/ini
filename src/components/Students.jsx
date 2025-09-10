@@ -38,7 +38,11 @@ import {
   Class as ClassIcon
 } from '@mui/icons-material';
 
-const API_BASE = 'http://localhost:8000';
+import { motion } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
+
+// Use imported API_BASE_URL from config
+// const API_BASE = 'http://localhost:8000';
 
 const Students = () => {
   const [students, setStudents] = useState([]);
@@ -62,7 +66,7 @@ const Students = () => {
   const fetchStudents = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${API_BASE}/students`);
+      const response = await fetch(`${API_BASE_URL}/api/students`);
       const data = await response.json();
       setStudents(data);
     } catch (error) {
@@ -74,7 +78,7 @@ const Students = () => {
 
   const createStudent = async () => {
     try {
-      const response = await fetch(`${API_BASE}/students`, {
+      const response = await fetch(`${API_BASE_URL}/api/students`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(studentForm)
@@ -130,7 +134,7 @@ const Students = () => {
     }
     
     try {
-      const response = await fetch(`${API_BASE}/students/${studentId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/students/${studentId}`, {
         method: 'DELETE'
       });
       

@@ -44,8 +44,14 @@ import {
   QrCode as QrCodeIcon,
   Visibility as ViewIcon
 } from '@mui/icons-material';
+import { API_BASE_URL } from '../config/api';
 
-const API_BASE = 'http://localhost:8000';
+// Use imported API_BASE_URL from config
+import { motion, AnimatePresence } from 'framer-motion';
+import { API_BASE_URL } from '../config/api';
+
+// Use imported API_BASE_URL from config
+// const API_BASE = 'http://localhost:8000';
 
 const Products = () => {
   // State management
@@ -98,7 +104,7 @@ const Products = () => {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      let url = `${API_BASE}/api/products?status=${statusFilter}`;
+      let url = `${API_BASE_URL}/api/products?status=${statusFilter}`;
       if (selectedCategory) url += `&category_id=${selectedCategory}`;
       if (searchTerm) url += `&search=${searchTerm}`;
       
